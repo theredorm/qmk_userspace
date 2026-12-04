@@ -33,6 +33,16 @@
 #define AUTO_MOUSE_DEFAULT_LAYER 2
 #define FLOW_TAP_TERM 150
 
+// Home row mods: a same-hand chord within TAPPING_TERM settles as tap;
+// an opposite-hand nested press settles as hold immediately.
+#define CHORDAL_HOLD
+#define PERMISSIVE_HOLD
+
+// Apply Shift/Ctrl instantly on keydown (snappy Shift/Ctrl+click with the
+// trackpad), but not during fast typing.
+#define SPECULATIVE_HOLD
+#define SPECULATIVE_HOLD_FLOW_TERM 200
+
 // Required by the bastardkb modules (same values as the vendor keymap).
 #ifdef LED_DPI_INDICATOR_INDEX
 #    undef LED_DPI_INDICATOR_INDEX
