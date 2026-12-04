@@ -24,9 +24,22 @@
 
 #define ENCODER_RESOLUTION 4
 
-#define DILEMMA_AUTO_SNIPING_ON_LAYER LAYER_NAVIGATION
-#define DILEMMA_MINIMUM_SNIPING_DPI 200
-
-#define DILEMMA_MINIMUM_DEFAULT_DPI 500
-#define DILEMMA_DEFAULT_DPI_CONFIG_STEP 1
+// Trackpad (bk_pointing_device module): the "mouse layer" is the navigation
+// layer (LAYER_NAVIGATION = 2). Sniping is enabled there via the module's
+// auto-precision option (see keyboard_post_init_user in keymap.c).
+#ifdef AUTO_MOUSE_DEFAULT_LAYER
+#    undef AUTO_MOUSE_DEFAULT_LAYER
+#endif
+#define AUTO_MOUSE_DEFAULT_LAYER 2
 #define FLOW_TAP_TERM 150
+
+// Required by the bastardkb modules (same values as the vendor keymap).
+#ifdef LED_DPI_INDICATOR_INDEX
+#    undef LED_DPI_INDICATOR_INDEX
+#endif
+#define LED_DPI_INDICATOR_INDEX 7
+
+#ifdef RGBLIGHT_LED_COUNT
+#    undef RGBLIGHT_LED_COUNT
+#endif
+#define RGBLIGHT_LED_COUNT 72

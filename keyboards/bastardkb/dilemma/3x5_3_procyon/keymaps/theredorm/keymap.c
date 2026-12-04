@@ -17,6 +17,9 @@
  */
 
 #include QMK_KEYBOARD_H
+#ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
+#    include "bk_pointing_device.h"
+#endif
 
 enum dilemma_keymap_layers {
     LAYER_BASE = 0,
@@ -28,13 +31,6 @@ enum dilemma_keymap_layers {
     LAYER_SYSTEM,
 };
 
-// Automatically enable sniping-mode on the pointer layer.
-#define DILEMMA_AUTO_SNIPING_ON_LAYER LAYER_NAVIGATION
-#define DILEMMA_MINIMUM_SNIPING_DPI 200
-#define FLOW_TAP_TERM 150
-
-#define DILEMMA_MINIMUM_DEFAULT_DPI 500
-#define DILEMMA_DEFAULT_DPI_CONFIG_STEP 1
 
 #define ESC_ESC KC_ESC
 #define MO_NUM MO(LAYER_NUMERAL)
@@ -240,11 +236,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
-#ifdef POINTING_DEVICE_ENABLE
-#    ifdef DILEMMA_AUTO_SNIPING_ON_LAYER
-layer_state_t layer_state_set_user(layer_state_t state) {
-    dilemma_set_pointer_sniping_enabled(layer_state_cmp(state, DILEMMA_AUTO_SNIPING_ON_LAYER));
-    return state;
+#ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
+// Sniping on the navigation layer. Previously done with
+// dilemma_set_pointer_sniping_enabled(); the bk_pointing_device module now
+// handles it via "auto precision on mouse layer" (AUTO_MOUSE_DEFAULT_LAYER).
+// Enable it once; the setting is persisted in EEPROM.
+void keyboard_post_init_user(void) {
+    _Static_assert(AUTO_MOUSE_DEFAULT_LAYER == LAYER_NAVIGATION, "AUTO_MOUSE_DEFAULT_LAYER must match LAYER_NAVIGATION");
+    if (!bkpd_get_auto_precision_on_mouse_layer_enabled()) {
+        bkpd_set_auto_precision_on_mouse_layer_enabled(true);
+    }
 }
-#    endif // DILEMMA_AUTO_SNIPING_ON_LAYER
-#endif     // POINTING_DEVICE_ENABLE
+#endif // COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
