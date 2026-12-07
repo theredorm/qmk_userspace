@@ -37,6 +37,7 @@
 // an opposite-hand nested press settles as hold immediately.
 #define CHORDAL_HOLD
 #define PERMISSIVE_HOLD
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 
 // Apply Shift/Ctrl instantly on keydown (snappy Shift/Ctrl+click with the
 // trackpad), but not during fast typing.

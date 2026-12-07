@@ -151,6 +151,29 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 // clang-format off
 
+// Chordal Hold handedness. Thumb keys are '*' (exempt) so the thumb layer-taps
+// (e.g. Enter/NUM) are never forced to tap when chorded with a same-side key
+// (e.g. right thumb + U = '7'/'&').
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_3x5_3(
+    'L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R',
+    'L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R',
+    'L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R',
+                   '*', '*', '*',  '*', '*', '*'
+);
+// clang-format on
+
+// Enter/NUM thumb: switch to the numeral layer as soon as another key is
+// pressed, so fast rolls (thumb released before the symbol key) don't emit
+// Enter + letter.
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case KC_ENT_NUM:
+        case KC_ENT_NUM_MAC:
+            return true;
+    }
+    return false;
+}
+
 // PT_TILD: LAYER_SYSTEM (momentary) on hold, tilde/grave on tap.
 // Manual tap-hold so the tap emits the symbol directly via tap_code16(),
 // avoiding KC_TILD's embedded-Shift clash with a key override (see enum above).
